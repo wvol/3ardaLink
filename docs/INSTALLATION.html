@@ -1,0 +1,73 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Installer 3ardaLink sur itsup-dz.com</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#faf6ef;color:#192f45;font:16px/1.65 system-ui,sans-serif}main{width:min(100% - 36px,800px);margin:auto;padding:44px 0 80px}header{border-bottom:2px solid #bd8e55;padding-bottom:28px}h1,h2{font:normal 44px/1.12 Georgia,serif;letter-spacing:-.03em;margin:15px 0}h2{font-size:30px;margin-top:40px}strong{color:#66223c}small{font-weight:700;letter-spacing:.12em}code{font:14px/1.55 monospace;background:#eee7dc;padding:2px 4px;overflow-wrap:anywhere}table{border-collapse:collapse;width:100%;background:white;font-size:15px}td,th{padding:12px;border-bottom:1px solid #ded4c7;text-align:left;vertical-align:top;overflow-wrap:anywhere}td:first-child{width:33%}aside{background:#f3e7d3;padding:16px 20px;border-left:3px solid #ae7934;margin:18px 0}li{margin-bottom:9px}a{color:#702642;overflow-wrap:anywhere}.cta{display:inline-block;padding:13px 19px;background:#143450;color:white;border-radius:9px;text-decoration:none;font-weight:bold;margin-right:12px}details{padding:12px;border-top:1px solid #ddd}summary{font-weight:bold;cursor:pointer}@media(max-width:550px){h1{font-size:35px}td,th{padding:8px}code{font-size:12px}}@media print{.actions{display:none}body{background:white}h2{break-after:avoid}tr,aside{break-inside:avoid}}
+</style>
+<main><header><small>3ardaLink &nbsp; / &nbsp; ITsup DZ &nbsp; · &nbsp; 2.0.39</small><h1>Mettre 3ardaLink en ligne</h1>
+<p>Installation prévue sur <strong>https://itsup-dz.com/3ardaLink/</strong> avec une application Node.js dédiée. Le domaine principal et ConnectCard conservent leurs propres dossiers.</p>
+<!--actions--></header>
+<h2>1. Vérifier le panneau</h2>
+<p>Dans votre hébergement, cherchez <b>Node.js App</b>, <b>Applications Node.js</b> ou <b>Setup Node.js App</b>. Sur N0C, cherchez dans la rubrique des applications ou des langages. Les libellés peuvent varier.</p>
+<ul><li>Sélectionnez <b>Node.js 24</b>. La version 22.13 ou supérieure de la branche 22 convient également si le module <code>node:sqlite</code> est disponible.</li>
+<li>Vérifiez que le panneau accepte une application dans un sous-chemin du domaine et un dossier privé accessible en écriture. Le site utilise SQLite sur disque local persistant. Il ne faut pas créer de base MySQL.</li>
+<li>Si le panneau propose uniquement PHP, demandez à l’hébergeur d’activer Node.js 24 avec SQLite et un montage sur <code>/3ardaLink</code>. Si seul un sous-domaine est disponible, le chemin du site et les cookies devront être adaptés avant installation.</li></ul>
+<aside><strong>Avant toute modification</strong> sauvegardez le site et ses règles de redirection. Si une application occupe déjà ce chemin, reportez-vous à la section 6. Ne remplacez jamais la racine du domaine ou le dossier de ConnectCard.</aside>
+<h2>2. Déposer les fichiers</h2>
+<ol><li>Dans le gestionnaire de fichiers, ouvrez votre dossier personnel, au même niveau que <code>public_html</code>. Créez <code>apps/3ardalink</code> en dehors de tout dossier accessible sur le Web.</li>
+<li>Envoyez <code>3ardaLink-N0C-2.0.39.zip</code> dans ce dossier, puis choisissez <b>Extraire</b>. Si le panneau crée un dossier supplémentaire, déplacez son contenu d’un niveau.</li>
+<li>Vérifiez que <code>app.js</code>, <code>package.json</code>, <code>INSTALLATION.html</code> et le dossier <code>site</code> sont côte à côte. Le fichier de démarrage est celui à la racine, distinct de <code>site/app.js</code>, utilisé par le navigateur.</li>
+<li>Créez le dossier privé <code>apps/3ardalink-data</code> à côté de <code>apps/3ardalink</code>. Accordez l’écriture au compte qui exécute Node.js. Un droit 700 suffit si le compte est propriétaire. Conservez le ZIP sur votre ordinateur et retirez sa copie du serveur après extraction.</li></ol>
+<h2>3. Créer l’application</h2>
+<p>Dans Node.js App, cliquez sur <b>Créer une application</b>. Si le panneau impose d’abord un dossier vide, créez l’application avant l’extraction, puis revenez à l’étape 2. Remplacez seulement l’éventuel fichier de démonstration de cette nouvelle application.</p>
+<table><tr><th>Champ</th><th>Valeur</th></tr>
+<tr><td>Version et mode</td><td>Node.js 24 · Production</td></tr>
+<tr><td>Racine de l’application</td><td><code>apps/3ardalink</code> depuis le dossier personnel. Si un chemin absolu est exigé, copiez-le depuis le gestionnaire.</td></tr>
+<tr><td>Domaine</td><td><code>itsup-dz.com</code></td></tr>
+<tr><td>Chemin de l’URL</td><td><code>3ardaLink</code> ou <code>/3ardaLink</code> selon le champ. Respectez le L majuscule.</td></tr>
+<tr><td>Fichier de démarrage</td><td><code>app.js</code></td></tr>
+<tr><td>Commande si demandée</td><td><code>npm start</code>. Les dépendances sont incluses, aucune compilation à lancer.</td></tr></table>
+<h2>4. Renseigner les variables</h2>
+<p>Si N0C ne propose aucun champ pour les variables, créez <code>apps/3ardalink-data/3ardalink.env</code> dans le gestionnaire de fichiers. Ce dossier privé est au même niveau que <code>apps/3ardalink</code>, hors de <code>public_html</code>. Le fichier se charge au démarrage. Réglez ses droits sur 600 si le compte Node.js en est propriétaire.</p>
+<pre>ADMIN_EMAIL=contact@example.com
+ADMIN_PASSWORD="REMPLACEZ_PAR_VOTRE_MOT_DE_PASSE"
+PUBLIC_URL=https://itsup-dz.com/3ardaLink/
+COOKIE_SECURE=1</pre>
+<p>Remplacez l’adresse et le mot de passe. Ajoutez les variables facultatives au besoin, une par ligne. Après création du compte et vérification de la connexion, retirez les deux lignes ADMIN du fichier et redémarrez.</p>
+<p>Ajoutez chaque variable séparément dans les paramètres de l’application, sans guillemets. Laissez le panneau choisir le port. Activez le certificat HTTPS du domaine avant toute connexion.</p>
+<table><tr><th>Nom</th><th>Valeur</th></tr>
+<tr><td><code>ADMIN_EMAIL</code></td><td>Votre véritable adresse d’administration.</td></tr>
+<tr><td><code>ADMIN_PASSWORD</code></td><td>Un mot de passe unique généré dans votre gestionnaire, de préférence 20 caractères ou plus, maximum 128. Le minimum accepté est 8. Aucun mot de passe de démonstration n’est fourni.</td></tr>
+<tr><td><code>PUBLIC_URL</code></td><td><code>https://itsup-dz.com/3ardaLink/</code> avec la barre finale.</td></tr>
+<tr><td><code>COOKIE_SECURE</code></td><td><code>1</code></td></tr>
+<tr><td><code>DB</code></td><td>Omettez cette variable pour une installation neuve. Par défaut, la base est <code>apps/3ardalink-data/site.sqlite</code>. Pour une installation existante, indiquez le chemin absolu de la base privée sauvegardée.</td></tr>
+<tr><td><code>RESEND_API_KEY</code></td><td>Clé privée Resend pour envoyer les notifications. Laissez vide tant que le domaine d’envoi n’est pas vérifié.</td></tr>
+<tr><td><code>MAIL_FROM</code></td><td>Adresse d’expédition validée dans Resend, par exemple <code>3ardaLink &lt;invitations@itsup-dz.com&gt;</code> si ce domaine est vérifié.</td></tr>
+</table>
+<p>Cliquez sur <b>Enregistrer</b>, puis <b>Démarrer</b> ou <b>Redémarrer</b>. Sur une installation neuve, le serveur exige les identifiants administrateur au premier démarrage. Après connexion réussie, retirez les variables ADMIN_EMAIL et ADMIN_PASSWORD, redémarrez, puis vérifiez que la connexion fonctionne toujours. Le compte reste dans la base. Modifier ces variables ne change pas le mot de passe d’un compte existant.</p>
+<h3>SMTP PlanetHoster</h3>
+<p>Ajoutez ces lignes au fichier privé 3ardalink.env. Renseignez le mot de passe de la boîte et redémarrez. SMTP est prioritaire quand SMTP_HOST est défini. Sans configuration complète, les messages restent en attente.</p>
+<pre>SMTP_HOST=node142-eu.n0c.com
+SMTP_PORT=465
+SMTP_USER=connectcard@itsup-dz.com
+SMTP_PASSWORD="MotDePasseDeLaBoite"
+MAIL_FROM="3ardaLink &lt;connectcard@itsup-dz.com&gt;"</pre>
+<h2>5. Activer les règlements et vérifier la commande</h2>
+<aside><strong>BaridiMob</strong> · Vérifiez le numéro <code>00799999002735378769</code> avant l’ouverture du site. Le client effectue le virement dans son application.</aside>
+<p><strong>Gifty App</strong> · Ouvrez Administration → Tarifs et codes promo → Règlements. Importez le fichier original du QR en PNG ou JPG. Scannez l’aperçu avec Gifty et vérifiez le destinataire avant de cliquer sur « Enregistrer le QR ». Gifty reste désactivé sans image. Le QR est conservé dans la base de chaque installation.</p>
+<p>La création comporte deux étapes avant la commande. Après confirmation, le client sélectionne le moyen de règlement, puis commande avec ou sans justificatif. Il peut revenir dans « Mes invitations → Suivre le règlement » pour déposer ou remplacer un justificatif JPG, PNG ou PDF de 3 Mo maximum.</p>
+<p>Dans « Commandes », contrôlez le versement réel sur votre relevé. Un document seul ne prouve pas l’encaissement. Si nécessaire, demandez une correction avec un motif. La validation publie la carte, génère le lien, ajoute une notification et met le courriel en file. Une commande à 0 DA est publiée immédiatement.</p>
+<p>Configurez la limite des requêtes de l’hébergement à au moins 5 Mo. Protégez la base et ses sauvegardes, car elles contiennent les justificatifs. Prévoyez une durée de conservation et limitez les accès administrateur.</p>
+<ol><li>Ouvrez <a href="https://itsup-dz.com/3ardaLink/">la vitrine</a> et <a href="https://itsup-dz.com/3ardaLink/#admin">l’administration</a>. Une base neuve démarre à 1 900 DA par événement. Les comptes et invitations d’aperçu sont exclus.</li>
+<li>Vérifiez que la signature <code>https://itsup-dz.com/3ardalink</code> mène au même site. Si elle renvoie une erreur 404, utilisez l’outil de redirection du domaine pour rediriger uniquement le chemin en minuscules vers <code>/3ardaLink/</code>, en conservant les paramètres. Commencez par une redirection temporaire, sensible à la casse. Ne créez aucune règle si le lien marche déjà.</li>
+<li>Dans <b>Tarifs et codes promo</b>, vérifiez le prix puis créez une remise de test. Exemple pour 350 DA de remise sur 1 900 DA, le client doit lire 1 550 DA. Un devis ne consomme pas le code. La commande le réserve, même si le règlement est ensuite à revoir. Les dates incluent les deux jours indiqués, à l’heure d’Alger.</li>
+<li>La quantité minimale compte les événements déjà validés du compte, plus celui en commande. Un seuil de 2 exige un événement antérieur validé. La fidélité est désactivée à 0 %. En cas de cumul, la fidélité s’applique avant le code. Le total ne descend jamais sous zéro. Une commande gratuite passe aussi par la validation.</li>
+<li>Dans <b>Modèles d’e-mails</b>, envoyez un test à votre adresse, puis vérifiez sa réception et la rubrique <b>E-mails</b>. Sans configuration Resend, les messages restent en attente. Relancez les anciens messages manuellement après configuration.</li>
+<li>Sur un environnement de test, vérifiez inscription, création, commande, validation, publication et réponse depuis un téléphone. Le règlement est vérifié manuellement. Aucun débit bancaire n’est intégré.</li>
+<li>Avant ouverture au public, vérifiez les mentions légales, la politique de confidentialité, la durée de conservation, les sauvegardes et la limitation de débit de l’hébergement. Si le serveur voit tous les visiteurs sous la même adresse IP, demandez à l’hébergeur s’il remplace ou complète de façon fiable le dernier élément de X-Forwarded-For avant de définir <code>TRUST_PROXY=1</code>.</li></ol>
+<h2>6. Mettre à jour ou revenir en arrière</h2>
+<p>Arrêtez uniquement l’application 3ardaLink. Téléchargez une copie du dossier de code, du dossier de données entier et conservez les variables dans un emplacement sécurisé. Pour une ancienne installation, localisez la base existante, parfois nommée <code>data.sqlite</code>. Conservez le fichier original et déplacez une copie de la base arrêtée et de ses éventuels fichiers annexes dans un dossier privé. Faites pointer <code>DB</code> vers cette copie.</p>
+<p>Remplacez uniquement les fichiers de l’application par ceux du ZIP. Redémarrez, puis contrôlez les comptes, le prix et une ancienne invitation. Les tables complémentaires sont créées au démarrage. En cas d’erreur, arrêtez le service et rétablissez ensemble le code, les variables et la base sauvegardés avant de redémarrer. Évitez les nouvelles commandes durant cette intervention.</p>
+<h2>En cas de difficulté</h2>
+<p><strong>Erreur 500 ou 503</strong> — consultez les journaux de Node.js App. Vérifiez la version, le fichier app.js à la racine, le dossier de données et les variables administrateur. Une erreur « node:sqlite » signifie que la version ou la compilation de Node n’est pas compatible.</p>
+<p><strong>Page blanche ou erreur 404</strong> — vérifiez le chemin et sa barre finale. L’adresse <code>https://itsup-dz.com/3ardaLink/editorial/logo.png</code> doit afficher le logo. Les règles du site principal doivent laisser passer le sous-chemin de l’application.</p>
+<p><strong>Connexion perdue</strong> — vérifiez HTTPS et la casse exacte de <code>/3ardaLink/</code>. Si l’espace apparaît vide, vérifiez le chemin de la base avant de recréer des comptes.</p>
+</main></html>
