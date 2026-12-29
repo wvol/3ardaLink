@@ -1,0 +1,60 @@
+.letters{display:grid;grid-template-columns:clamp(185px,20%,245px) minmax(0,1fr);gap:18px;align-items:start;color:#132945}
+.letters :is(aside,.composer){background:white;padding:12px;border:1px solid #d8dee4;border-radius:18px;min-width:0}
+.letters .composer{padding:clamp(14px,2vw,30px)}
+.letters button,.letters aside a,.letters select,.letters input{font-family:inherit;font-weight:600;font-size:13px;line-height:1.35;padding:10px;border-radius:9px;color:inherit;border:1px solid #cbd3dc;background:white;cursor:pointer;letter-spacing:normal}
+.letters aside :is(a,button){display:block;width:100%;text-align:left;border:0;padding:13px 10px}
+.letters aside a{margin-bottom:8px;background:#f4f1eb}
+.letters button:hover,.letters button[aria-pressed=true],.letters #savemail{color:white;background:#112f4a}
+.letters aside small{display:block;opacity:.74;font-size:11px;margin-top:4px}
+.letters h2{font:normal 28px var(--serif);margin:0 0 20px}
+.letter-fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.letter-fields label{font-size:13px;font-weight:bold}
+.letter-fields input{display:block;margin-top:6px;width:100%;cursor:text;font-weight:400}
+.letters .skins{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:22px 0}
+.letters .skins button{padding:3px 3px 8px;font-size:12px}
+.letters .skins img{width:100%;height:56px;object-fit:cover;border-radius:6px;display:block;margin-bottom:6px}
+.letters :is(.letter-line,.letter-actions,.tools){display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.letters .letter-line{justify-content:space-between;font-size:14px;margin:10px 0}
+.letters .letter-actions{justify-content:flex-end}
+.letters .editbox{border:1px solid #a9b8c8;border-radius:10px;overflow:hidden}
+.letters .tools{padding:8px;background:#f2f5f8;gap:3px}
+.letters [hidden]{display:none!important}
+.letters .tools :is(button,input,select){width:auto;border-radius:5px;min-width:32px;min-height:32px;padding:4px 6px}
+.letters .tools input{width:34px}
+.letters :is(.rich,.code){min-height:228px;max-height:560px;overflow:auto;overflow-wrap:anywhere;padding:18px;width:100%;font:16px/1.6 Arial;border:none}
+.letters .rich *{max-width:100%}
+.letters .rich p{color:inherit;font:inherit;margin:0 0 .8em}
+.letters .code,.letters pre{font:14px/1.5 monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.letters summary{padding:15px 0;cursor:pointer;font-weight:bold;font-size:14px}
+.letters details{border-top:1px solid #dfe4ea;margin:14px 0}
+.letters .proof iframe{width:100%;height:min(75vh,740px);border:0}
+.letters [role=status]{color:#9d284a;font-size:14px;font-weight:600}
+.letters #cancelmail{margin-left:auto}
+@media(max-width:1080px){.letters{grid-template-columns:100%}.letters aside{display:flex;overflow-x:auto}.letters aside :is(a,button){flex:0 0 150px}}
+@media(max-width:650px){.letter-fields{grid-template-columns:100%}.letters .skins{grid-template-columns:repeat(3,1fr)}.letters .letter-actions button{flex:auto}.letters .tools{padding:4px}.letters .letter-fields input{font-size:16px}}
+.letters,.letters .rich,.letters .rich p{text-align:start}
+.letters .rich [align=center]{text-align:center}
+.letters .rich [align=right]{text-align:right}
+.letters .rich [align=left]{text-align:left}
+.letters #varpick{width:auto}
+
+.letters .composer{
+ display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(.9rem,2vw,1.6rem);
+ color:var(--text);
+}
+.letters .letter-edit,.letters .proof{min-width:0}
+.letters .proof{
+ position:sticky;top:1rem;padding:1rem;background:#f6f0f7;
+ border:1px solid var(--border);border-radius:.85rem;align-self:start;
+}
+.letters .proof-heading{display:grid;gap:.2rem;padding-bottom:.7rem;border-bottom:1px solid var(--border)}
+.letters .proof-heading h2{font:750 1.07rem/1.3 Manrope,sans-serif;margin:0}
+.letters .proof-heading p{margin:0;font-size:.8rem;color:var(--muted)}
+.letters .proof h3{font-size:.94rem;overflow-wrap:anywhere}
+.letters .proof iframe{display:block;height:clamp(20rem,53vh,37rem);background:#fff;border-radius:.45rem}
+.letters .proof-status:empty,.letters .letter-edit [role=status]:empty{display:none}
+.letters .proof details{margin:0}
+@media(max-width:72rem){
+ .letters .composer{grid-template-columns:minmax(0,1fr)}
+ .letters .proof{position:static}
+}

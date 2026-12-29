@@ -1,0 +1,8 @@
+{
+ "name":"3ardalink-n0c",
+ "private":true,
+ "version":"2.0.39",
+ "type":"commonjs",
+ "engines":{"node":">=22.13.0"},
+ "scripts":{"start":"node app.js"}
+}

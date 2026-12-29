@@ -1,0 +1,100 @@
+.palette-zellige{--paper:#ffedcd;--veil:#79501f;--type:#132f4e;--foil:#79501f;--art:url(editorial/zellige-haik.webp)}
+.palette-casbah{--paper:#ffdeb2;--veil:#802532;--type:#552321;--foil:#802532;--art:url(editorial/art-casbah.webp)}
+.palette-gandoura{--paper:#06281d;--veil:#f4c783;--type:#fff0ca;--foil:#f4c783;--art:url(editorial/art-gandoura.webp)}
+.palette-kabylie{--paper:#fff0d7;--veil:#80271a;--type:#441f20;--foil:#80271a;--art:url(editorial/art-kabylie.webp)}
+.palette-hoggar{--paper:#ffa981;--veil:#5a2130;--type:#411624;--foil:#5a2130;--art:url(editorial/art-hoggar.webp)}
+.palette-cirta{--paper:#102853;--veil:#ffd990;--type:#fff7e3;--foil:#ffd990;--art:url(editorial/art-cirta.webp)}
+.palette-bebe{--paper:#c5cff3;--veil:#443368;--type:#192649;--foil:#443368;--art:url(editorial/art-bebe.webp)}
+.palette-cigogne{--paper:#ffeaee;--veil:#842947;--type:#552638;--foil:#842947;--art:url(editorial/art-cigogne.webp)}
+.palette-elephant{--paper:#e4e9d8;--veil:#255348;--type:#143f38;--foil:#255348;--art:url(editorial/art-elephant.webp)}
+.die{display:block;width:10cqw;height:10cqw;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;margin:auto;color:var(--veil)}
+.storefront{--accent:#18365a;--text:#132b4d;--soft:#f8e8ca;color:var(--text)}
+.launch{isolation:isolate;position:relative;background:radial-gradient(ellipse at 74% 85%,#206762,transparent 52%),linear-gradient(118deg,#071931,#103153);color:#fff6e3}
+.launch:before,.algeria:before{content:'';position:absolute;inset:0;z-index:-1;opacity:.25;background:url(editorial/tile.svg) repeat 0 0/106px;mask-image:linear-gradient(105deg,transparent 25%,black 90%)}
+.launch .hero-copy h1{font-size:clamp(2.75rem,5vw,5.1rem);line-height:1.1;text-wrap:balance}
+.launch .hero-copy p,.launch .text-action{color:#fff7ea}
+.launch .hero-copy .btn,.algeria .btn{background:#ffdb96;color:#102844}
+.launch .hero-copy .controls{flex-wrap:wrap}
+.launch .hero-copy .hero-price strong{color:#ffda92}
+.launch .deck button{outline:1px solid #f6db99;box-shadow:0 2rem 2rem #06122290}
+.launch .deck button:first-child{transform:translate(-66%,3%) rotate(-12deg) scale(.89)}
+.launch .deck button:nth-child(2){transform:translate(66%,3%) rotate(12deg) scale(.89)}
+.parade{background:#ffdb96;color:#102844}
+.parade.second{background:#103e44;color:white}
+.second .ticker{animation-direction:reverse;animation-duration:40s}
+#second-pause,#ribbon-pause{position:absolute;right:.45rem;top:50%;transform:translateY(-50%);border:1px solid #ffffff70;border-radius:50%;background:#122944;color:white;width:2rem;height:2rem}
+.catalogue{background:#fffaf2}
+.storefront .catalogue .wrap{padding-block:clamp(2rem,4vw,4rem)}
+#catalogue-filter[hidden],#catalog-more[hidden]{display:none}
+#model-list.shelf{display:flex;gap:1.25rem;overflow-x:auto;overscroll-behavior-inline:contain;scrollbar-width:none;scroll-snap-type:x mandatory;padding:.5rem 0 1.8rem}
+.shelf .model-sample{flex:0 0 calc((100% - 5rem)/4.5);scroll-snap-align:start;min-width:0}
+#catalog-more{display:flex;align-items:center;justify-content:center;gap:1rem}
+#catalog-more button{border-radius:50%;border:1px solid #173654;width:2.8rem;height:2.8rem;font-size:1.3rem}
+#catalog-more button:hover{background:#173654;color:white}
+.shelf .sample-info h3{font-size:clamp(1.1rem,1.5vw,1.5rem)}
+.shelf .sample-info{flex-wrap:wrap;gap:.5rem;align-items:center}
+.algeria{position:relative;isolation:isolate;background:#0c3540;color:#ffedc2;overflow:hidden}
+.algeria:before{mask-image:linear-gradient(80deg,transparent,black);opacity:.37}
+.algeria .wrap{display:grid;grid-template-columns:36% 58%;gap:6%;align-items:center;padding-block:4rem}
+.algeria .die{width:3rem;height:3rem;margin:0 0 1.2rem}
+.algeria p{color:#fff6e4;margin:1.3rem 0 2rem}
+.algeria .heritage-prints{display:flex;gap:3%;align-items:center}
+.heritage-prints button{width:31%;border-radius:.6rem;overflow:hidden;box-shadow:0 1.2rem 2rem #0813229c}
+.storefront .occasions{padding-top:4rem}
+.steps ol{counter-reset:step;list-style:none;padding:0}
+.steps li{counter-increment:step;border-top:2px solid #d6ae6b}
+.steps li:before{content:counter(step,decimal-leading-zero);display:block;font:500 2.8rem var(--serif);color:#99602c;margin:.7rem 0}
+@media(prefers-reduced-motion:no-preference){
+ .launch .deck{animation:lift 7s ease-in-out infinite alternate}
+ .launch .deck:hover,.launch .deck:focus-within,.launch:has(+ .parade .paused) .deck{animation-play-state:paused}
+ @keyframes lift{to{translate:0 -2%}}
+ .heritage-prints button,.occasion-photo img{transition:scale .4s}
+ .heritage-prints button:hover,.occasion-photo:hover img{scale:1.055}
+ .front.folio .die{animation:engrave 1.3s ease-out}
+ @keyframes engrave{from{stroke-dasharray:0 200}to{stroke-dasharray:200 0}}
+}
+@media(max-width:60rem){.shelf .model-sample{flex-basis:calc((100% - 3.75rem)/3.35)}}
+@media(max-width:49rem){
+ .algeria .wrap{grid-template-columns:1fr;gap:2.5rem;padding-block:2.5rem}
+ .algeria .wrap br{display:none}.algeria .wrap br:after{content:' '}
+ .launch .hero-copy h1{font-size:clamp(2.15rem,9vw,3.4rem)}
+ .launch .deck{max-width:27rem;margin:auto}
+ .shelf .model-sample{flex-basis:calc((100% - 2.5rem)/2.35)}
+}
+@media(max-width:33rem){
+ .shelf .model-sample{flex-basis:calc((100% - 1.25rem)/1.48)}
+ #catalog-more{gap:.45rem}#catalog-more .btn{padding:.85rem .9rem;font-size:.86rem}
+ #catalog-more button{width:2.25rem;height:2.25rem}
+ .launch .hero-copy .controls{gap:.8rem}
+ .launch .hero-copy .btn{padding:.85rem 1rem}
+}
+@media(prefers-reduced-motion:reduce){#second-pause{display:none}}
+.shelf .sample-info{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start}
+.shelf .sample-info h3{overflow-wrap:anywhere;text-wrap:balance}
+.shelf .sample-info button{align-self:start}
+
+/* Éditions de saison */
+.palette-hilal{--art:url(editorial/art-hilal.webp);--paper:#0e2859;--type:#fff6df;--veil:#ffda8d;--foil:#ffe4ad}
+.palette-maghreb{--art:url(editorial/art-maghreb.webp);--paper:#f6b69a;--type:#451122;--veil:#571527;--foil:#681c32}
+.palette-mawlid{--art:url(editorial/art-mawlid.webp);--paper:#03432a;--type:#fff8d9;--veil:#ffda8c;--foil:#ebc980}
+.palette-yennayer{--art:url(editorial/art-yennayer.webp);--paper:#fae3c2;--type:#4a2116;--veil:#842b13;--foil:#983a18}
+.palette-or{--art:url(editorial/fresque-or.webp);--paper:#fff1d5;--type:#432611;--veil:#734115;--foil:#855320}
+.palette-rentree{--art:url(editorial/fresque-rentree.webp);--paper:#ccedff;--type:#102957;--veil:#a22819;--foil:#9b2118}
+.stage .story :is(.hilal,.maghreb,.mawlid,.yennayer,.or,.rentree).story-image{background:var(--art) center bottom/cover no-repeat;height:57cqw}
+@font-face{font-family:Amiri;src:url(editorial/amiri.woff2);font-display:swap}
+@font-face{font-family:Ruqaa;src:url(editorial/arefruqaa.woff2);font-display:swap}
+@font-face{font-family:Tajawal;src:url(editorial/tajawal.woff2);font-display:swap}
+@font-face{font-family:Naskh;src:url(editorial/notonaskharabic.woff2);font-display:swap}
+.stage,.paper-scale{--calligraphy:Ruqaa;--letters:Naskh}
+.stage[data-family="2"]{--letters:Amiri}
+.stage:is([data-family="1"],[data-family="3"],[data-family="6"]){--calligraphy:Tajawal}
+.stage[data-family="4"]{--calligraphy:Amiri}
+:is(.stage,.paper-scale) [lang=ar],:is(.stage,.paper-scale) [lang=ar] *,.sheet [lang=ar],.copy-panel textarea[dir=rtl],button[data-lang=ar],button[data-copy=ar]{font-family:var(--letters,Naskh),Amiri,Manrope!important;letter-spacing:normal!important}
+:is(.stage,.paper-scale) [lang=ar] :is(h2,h3,h4){font-family:var(--calligraphy),Naskh,Amiri!important;font-weight:400;line-height:1.55;text-wrap:balance}
+:is(.stage,.paper-scale) .front[lang=ar] h2,.stage .story[lang=ar] h2{font-size:10.3cqw;line-height:1.55}
+:is(.stage,.paper-scale) .front[lang=ar] h2.long{font-size:8cqw}
+.stage [lang=ar] :is(button,a,label,.kind,.occasion-name),.sheet input[lang=ar]{font-family:Tajawal,Naskh,Manrope!important;line-height:1.55}
+.stage .story[lang=ar] :is(.letter-text,.hosts,.personal p){font-size:5.5cqw;line-height:1.95}
+.stage .front[lang=ar] :is(time,.kind,[data-open]){font-size:4.5cqw}
+.sheet input[lang=ar],.sheet textarea[lang=ar]{font-size:1.25rem;line-height:1.8}
+.arabic-names small{font-weight:400}
