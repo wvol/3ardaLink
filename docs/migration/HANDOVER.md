@@ -11,3 +11,5 @@ Le dernier travail local a supprimé sept modèles des choix et recréé cinq mo
 Les priorités sont de déterminer l’état effectif de la production, protéger la base avant toute mise à jour, puis contrôler les parcours et la qualité visuelle des modèles sur le vrai domaine. Les règles de direction artistique et d’interface sont dans `PROJECT_CONTEXT.md` et `AGENTS.md`. Ne jamais transférer les secrets ni publier de données d’invités.
 
 Ce dossier n’est pas un export intégral de l’ancien compte ChatGPT. Il reconstitue uniquement le contexte disponible dans cette conversation et les sources présentes dans le workspace.
+
+Le dossier inclut `README.md`, copie assainie du README local, et `ENV.md`, explication des variables sans secrets.
